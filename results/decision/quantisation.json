@@ -1,0 +1,114 @@
+{
+  "spatial_means": [
+    -62.25,
+    -58.75
+  ],
+  "spatial_sd": 1.8,
+  "standardised_half_gap": 0.9722222222222222,
+  "spatial_gross_evsi": 0.03018171159260713,
+  "spatial_net_evsi": -0.014818288407392868,
+  "skipped_precise": 0.4464752006044537,
+  "expected_cost_saved": 0.10045692013600208,
+  "bit": {
+    "stop": {
+      "terminal": 0.4408,
+      "cost": 0.0,
+      "total": 0.4408,
+      "first": "stop",
+      "continuation": 0.0
+    },
+    "spatial_only": {
+      "terminal": 0.4408,
+      "cost": 0.045,
+      "total": 0.4858,
+      "first": "spatial",
+      "continuation": 0.0
+    },
+    "precise_only": {
+      "terminal": 0.16698761937524603,
+      "cost": 0.22499999999999998,
+      "total": 0.391987619375246,
+      "first": "precise_flow",
+      "continuation": 0.0
+    },
+    "both": {
+      "terminal": 0.10496052819049125,
+      "cost": 0.27,
+      "total": 0.37496052819049125,
+      "first": "both",
+      "continuation": 0.0
+    },
+    "fixed": {
+      "terminal": 0.10496052819049125,
+      "cost": 0.27,
+      "total": 0.37496052819049125,
+      "first": "both",
+      "continuation": 0.0
+    },
+    "adaptive": {
+      "terminal": 0.10496052819049125,
+      "cost": 0.16954307986399794,
+      "total": 0.2745036080544892,
+      "first": "spatial",
+      "continuation": 0.5535247993955461
+    }
+  },
+  "continuous": {
+    "stop": {
+      "terminal": 0.4408,
+      "cost": 0.0,
+      "total": 0.4408,
+      "first": "stop",
+      "continuation": 0.0
+    },
+    "spatial_only": {
+      "terminal": 0.4106182884073929,
+      "cost": 0.045,
+      "total": 0.4556182884073929,
+      "first": "spatial",
+      "continuation": 0.0
+    },
+    "precise_only": {
+      "terminal": 0.16698761937524603,
+      "cost": 0.22499999999999998,
+      "total": 0.391987619375246,
+      "first": "precise_flow",
+      "continuation": 0.0
+    },
+    "both": {
+      "terminal": 0.08823559119294151,
+      "cost": 0.26999999999999996,
+      "total": 0.35823559119294146,
+      "first": "both",
+      "continuation": 0.0
+    },
+    "fixed": {
+      "terminal": 0.08823559119294151,
+      "cost": 0.26999999999999996,
+      "total": 0.35823559119294146,
+      "first": "both",
+      "continuation": 0.0
+    },
+    "adaptive": {
+      "terminal": 0.0994084990653007,
+      "cost": 0.17454896182984525,
+      "total": 0.27395746089514594,
+      "first": "spatial",
+      "continuation": 0.5757731636882011
+    },
+    "spatial_first": {
+      "terminal": 0.0994084990653007,
+      "cost": 0.17454896182984525,
+      "total": 0.27395746089514594,
+      "first": "spatial",
+      "continuation": 0.5757731636882011
+    },
+    "precise_first": {
+      "terminal": 0.08823559119294151,
+      "cost": 0.24218853338798563,
+      "total": 0.3304241245809271,
+      "first": "precise_flow",
+      "continuation": 0.38196740862190304
+    }
+  }
+}

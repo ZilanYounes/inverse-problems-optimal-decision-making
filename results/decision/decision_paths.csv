@@ -1,0 +1,16 @@
+policy,sequence,probability,posterior_event,action,tokens
+greedy,start,1.0,0.2204,precise_flow,0
+greedy,precise_flow=0,0.6180325913780969,0.0029233683514202835,pass,5
+greedy,precise_flow=1,0.38196740862190304,0.5722824988416676,spatial,5
+greedy,precise_flow=1 / spatial=0,0.21142843323307556,0.8628103241586943,flag,6
+greedy,precise_flow=1 / spatial=1,0.1705389753888275,0.2120959621432901,pass,6
+lookahead,start,1.0,0.2204,spatial,0
+lookahead,spatial=0,0.5535247993955462,0.3322893777626921,precise_flow,1
+lookahead,spatial=0 / precise_flow=0,0.3420963661624707,0.004407460301563488,pass,6
+lookahead,spatial=0 / precise_flow=1,0.21142843323307556,0.8628103241586943,flag,6
+lookahead,spatial=1,0.4464752006044538,0.0816833472122555,pass,1
+exact,start,1.0,0.2204,spatial,0
+exact,spatial=0,0.5535247993955462,0.3322893777626921,precise_flow,1
+exact,spatial=0 / precise_flow=0,0.3420963661624707,0.004407460301563488,pass,6
+exact,spatial=0 / precise_flow=1,0.21142843323307556,0.8628103241586943,flag,6
+exact,spatial=1,0.4464752006044538,0.0816833472122555,pass,1

@@ -1,0 +1,5 @@
+spatial,precise_flow,probability,adaptive,always_both,precise_bought
+0,0,0.3420963661624707,pass,pass,True
+0,1,0.21142843323307556,flag,flag,True
+1,0,0.2759362252156262,pass,pass,False
+1,1,0.1705389753888275,pass,pass,False

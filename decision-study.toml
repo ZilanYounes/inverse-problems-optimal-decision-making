@@ -1,0 +1,145 @@
+# All settings describe synthetic experiments. Cost is in tokens; lambda converts to loss units.
+[study]
+budget = 6
+cost_per_token = 0.045
+false_positive = 1.0
+false_negative = 2.0
+risk_aversion = 0.7
+development_seed = 17031
+development_trials = 2048
+evaluation_seed = 6102027
+evaluation_trials = 50000
+budget_grid = [0,1,2,3,4,5,6,7,8,9,10]
+cost_grid = [0.0,0.015,0.030,0.045,0.060,0.075,0.090,0.120,0.180,0.350]
+
+[physical]
+length_mm = 80.0
+interfaces_mm = [25.0,55.0]
+diameter_mm = 25.0
+reference_hot_degC = 82.0
+reference_drop_K = [8.0,7.5,7.0,8.0,7.0]
+drop_increment_K = [0.0,3.0,0.0,2.0,0.0]
+flows_W = [16.0,22.0]
+conductivity_threshold_W_mK = 145.0
+
+[gaussian]
+q0_W = 19.0
+drop0_K = 9.0
+drop_prior_sd = 0.18
+log_drop_noise_sd = 0.07
+log_flow_noise_sd = 0.09
+observed_log_drop = 0.06
+flow_prior_sd = [0.05, 0.20, 0.45, 0.20]
+flow_prior_mean = [0.0, 0.0, 0.10, 0.0]
+prior_correlation = [0.0, 0.0, 0.0, 0.65]
+prior_name = ["Tight independent", "Reference independent", "Wide shifted", "Correlated"]
+
+[[measurement]]
+name = "spatial"
+label = "Spatial at 40 mm"
+kind = "temperature"
+positions_mm = [40.0]
+multiplier = 1.0
+noise_sd = 1.8
+tokens = 1
+
+[[measurement]]
+name = "interface"
+label = "Interface pair"
+kind = "temperature"
+positions_mm = [24.0,26.0]
+multiplier = 1.0
+noise_sd = 1.3
+tokens = 2
+
+[[measurement]]
+name = "repeat"
+label = "Independent repeat at 40 mm"
+kind = "temperature"
+positions_mm = [40.0]
+multiplier = 1.0
+noise_sd = 1.8
+tokens = 1
+
+[[measurement]]
+name = "higher_heat"
+label = "Relative heating at 1.30"
+kind = "temperature"
+positions_mm = [40.0]
+multiplier = 1.30
+noise_sd = 1.45
+tokens = 3
+
+[[measurement]]
+name = "flow"
+label = "Absolute heat rate"
+kind = "flow"
+positions_mm = []
+multiplier = 1.0
+noise_sd = 2.5
+tokens = 3
+
+[[measurement]]
+name = "precise_flow"
+label = "Precise absolute heat rate"
+kind = "flow"
+positions_mm = []
+multiplier = 1.0
+noise_sd = 1.25
+tokens = 5
+
+# State order is (lower drop, lower flow), (lower drop, higher flow),
+# (higher drop, lower flow), (higher drop, higher flow).
+[[scenario]]
+name = "nominal"
+prior = [0.3596,0.2204,0.2604,0.1596]
+robust_set = true
+
+[[scenario]]
+name = "diffuse"
+prior = [0.23,0.27,0.27,0.23]
+temperature_noise_factor = 1.5
+flow_noise_factor = 1.35
+robust_set = true
+
+[[scenario]]
+name = "loss_drift"
+prior = [0.3596,0.2204,0.2604,0.1596]
+curvature_K = -1.1
+flow_bias_W = 0.6
+robust_set = true
+
+[[scenario]]
+name = "loss_stress"
+prior = [0.3596,0.2204,0.2604,0.1596]
+curvature_K = -2.3
+flow_bias_W = 0.6
+robust_set = true
+
+[[scenario]]
+name = "join_shift"
+prior = [0.3596,0.2204,0.2604,0.1596]
+interface_shift_mm = [1.5,-1.0]
+robust_set = true
+
+[[scenario]]
+name = "prior_shift"
+prior = [0.20,0.19,0.43,0.18]
+robust_set = true
+
+[[scenario]]
+name = "cost_pressure"
+prior = [0.3596,0.2204,0.2604,0.1596]
+cost_factor = 1.45
+robust_set = true
+
+[[scenario]]
+name = "combined_holdout"
+prior = [0.45,0.14,0.11,0.30]
+temperature_noise_factor = 1.25
+flow_noise_factor = 1.25
+curvature_K = -0.75
+flow_bias_W = 1.1
+interface_shift_mm = [-1.4,1.3]
+cost_factor = 1.25
+robust_set = false

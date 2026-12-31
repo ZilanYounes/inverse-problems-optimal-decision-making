@@ -1,0 +1,83 @@
+{
+  "macros": {
+    "DecisionBudget": 6,
+    "DecisionPrice": "0.045",
+    "DecisionTrials": "50,000",
+    "DecisionStop": "0.4408",
+    "DecisionFixed": "0.3581",
+    "DecisionGreedy": "0.3471",
+    "DecisionExact": "0.2745",
+    "DecisionDelta": "0.0836",
+    "DecisionLow": "0.0806",
+    "DecisionHigh": "0.0869",
+    "DecisionWorstFixed": "0.4912",
+    "DecisionWorstExact": "0.3784",
+    "DecisionWorstRobust": "0.4903",
+    "DecisionNomRobust": "0.3611",
+    "DecisionHoldExact": "0.3506",
+    "DecisionHoldRobust": "0.4645",
+    "DecisionRepEV": "0.00198",
+    "DecisionFlowEV": "0.03326",
+    "DecisionSpatialEV": "0.0000",
+    "DecisionSingleFlowEV": "0.1775",
+    "DecisionPairEV": "0.2627",
+    "DecisionConditionalFlowEV": "0.2627",
+    "DecisionTailExact": "1.880",
+    "DecisionTailFixed": "2.180",
+    "DecisionEntropic": "0.249",
+    "DecisionContinueProb": "0.554",
+    "DecisionRobustFlag": "0.035"
+  },
+  "nominal_exact": {
+    "stop": 0.4408,
+    "random": 0.4813506459915084,
+    "fixed": 0.35812916540876416,
+    "d_opt": 0.37496052819049125,
+    "greedy": 0.34714906157847686,
+    "lookahead": 0.2745036080544892,
+    "exact": 0.2745036080544892,
+    "robust": 0.3611130068910131
+  },
+  "worst_in_set": {
+    "stop": 0.54,
+    "random": 0.5959881459915084,
+    "fixed": 0.49122783219283883,
+    "d_opt": 0.5494238746317178,
+    "greedy": 0.5222551411013361,
+    "lookahead": 0.3784303953010015,
+    "exact": 0.3784303953010015,
+    "robust": 0.490314536962753
+  },
+  "fixed": [
+    "spatial",
+    "flow"
+  ],
+  "d_opt": [
+    "spatial",
+    "precise_flow"
+  ],
+  "robust": [
+    "spatial",
+    "flow"
+  ],
+  "robust_flag_probabilities": [
+    0.0,
+    1.0,
+    0.0,
+    0.03503328260488837
+  ],
+  "robust_dual_weights": [
+    0.0,
+    0.2611257819680807,
+    0.0,
+    0.7388742180319193,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "robust_lower_bound": 0.49031453696275296,
+  "paired_improvement_ci": [
+    0.08061304096621037,
+    0.08685795903378961
+  ]
+}

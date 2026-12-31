@@ -1,0 +1,54 @@
+\section{Does the adaptive result survive continuous readings?}
+\label{sec:quantisation}
+The original six-channel menu deliberately retains one bit per channel. Its nominal cheap spatial bit has zero gross decision value by itself because both posterior probabilities lie below the action threshold. In particular, if \(p=\Pr(E\mid h)\), passing has loss \(2p\), while flagging has loss \(1-p\). Flagging is preferable exactly when \(2p>1-p\), or \(p>1/3\). Spatial bit 0 gives \(p=0.332289\), only 0.001044 below the boundary; bit 1 gives 0.081683. Quantisation therefore risks hiding a valuable upper tail of the continuous posterior.
+
+\subsection{Matched experiment and integration}
+Restrict the acquisition menu to spatial and precise heat rate only, each available once at prices \(\lambda\) and \(5\lambda\), with the original budget of six tokens. Keep the four states, prior, losses and precise heat-rate \emph{bit} likelihood identical in both experiments. Write \(X=-T(40\,\mathrm{mm})\). The original unquantised Gaussian observation model has means \(-62.25\) and \(-58.75\) and common SD 1.8~K for lower and higher insert drop. The binary version thresholds at the midpoint \(-60.5\); the continuous version uses every observed value. Independent conditional measurement noise is retained.
+
+Let \(f_s(x)\) be the spatial normal density in state \(s\), \(w_s\) the prior mass, and \(b_s(j)\) the precise-bit likelihood. Define the unnormalised risk operator \(r(v)=\min\{2v_1,\sum_{s\ne 1}v_s\}\), using zero-based indices where state 1 is the positive event. Then
+\[
+ R_X=\int_{\mathbb R}r(w\odot f(x))\,\mathrm dx,
+ \qquad R_{X,B}=\sum_{j=0}^1\int_{\mathbb R}r(w\odot f(x)\odot b(j))\,\mathrm dx.
+\]
+Here \(\odot\) denotes componentwise multiplication. The standalone continuous risk is 0.410618; gross value is \(0.4408-0.410618=0.030182\). After paying 0.045, its net value is \(-0.014818\). The bit's gross value is zero and net value is \(-0.045\). Neither standalone acquisition pays at nominal prices.
+
+For a spatial-first policy, take the expectation of the minimum of stopping and continuation:
+\[
+ V_X=\lambda+\int_{\mathbb R}\min\left\{r(v(x)),\,
+ 5\lambda\sum_s v_s(x)+\sum_{j=0}^1 r(v(x)\odot b(j))\right\}\,\mathrm dx,
+ \quad v=w\odot f.
+\]
+For a precise-first policy, with \(u_j=w\odot b(j)\), the analogous risk is
+\[
+ V_B=5\lambda+\sum_{j=0}^1\min\left\{r(u_j),\,
+ \lambda\sum_s u_{j,s}+\int_{\mathbb R}r(u_j\odot f(x))\,\mathrm dx\right\}.
+\]
+Minimise \(R_\varnothing,V_X,V_B\); enumerate the four fixed subsets including the empty set. These are exhaustive because only two channels are available.
+
+For reproducible integration, let \(z=(x+60.5)/1.8\), \(d=3.5/(2\cdot1.8)\). The two standardised spatial densities have means \(-d,d\). Each stopping action and each possible pair of terminal actions after the precise bit is a linear combination \(a_0\phi(z+d)+a_1\phi(z-d)\), including expenditure. The density ratio is \(\exp(2dz)\); pairwise coefficient intersections partition the real line. The lower envelope is integrated using normal CDF differences on each interval, with no observation grid or tail truncation in the production calculation. A separate scalar adaptive-quadrature verifier integrates the direct Gaussian density model and all root alternatives; it checks nominal results and five sweep points to \(2\times10^{-8}\). The binary case is exact finite-state enumeration. Neither matched benchmark uses Monte Carlo.
+
+\begin{table}[H]
+\centering
+\caption{Nominal matched two-channel comparison. All costs and losses use the same hypothetical units. Both fixed optima purchase the two channels. Values are independently rounded.}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Spatial observation / policy & Terminal loss & Measurement cost & Total\\
+\midrule
+\MatchedBitStop
+\MatchedBitFixed
+\MatchedBitAdaptive
+\addlinespace
+\MatchedContinuousStop
+\MatchedContinuousFixed
+\MatchedContinuousAdaptive
+\bottomrule
+\end{tabular}
+\end{table}
+Under one-bit spatial observations, adaptive acquisition lowers total loss by 0.1005 (26.8\%) relative to the best fixed policy in the matched menu. With continuous spatial data, it lowers total loss by 0.0843 (23.5\%). The adaptive total itself improves slightly, from 0.2745 to 0.2740. The fixed benchmark improves substantially because it also benefits from the richer reading. The continuous policy still buys spatial first, and continues to precise heat rate on 57.6\% of worlds (versus 55.4\% in the binary case). Its terminal loss exceeds always buying both by 0.0112 while expenditure falls by 0.0955. Thus the original exact terminal-decision equivalence is a result for the binary reference, not a general property of continuous signals. The evidence supports conditional purchase, but narrows the advantage and overturns the literal zero-gross-value story.
+
+\begin{figure}[H]
+\centering\includegraphics[width=\linewidth]{11_quantisation_sensitivity.pdf}
+\caption{Matched two-channel sensitivity: optimal first action (top) and reduction from the best fixed total loss (bottom). The grid varies the independent high-flow prior from 0.10 to 0.85 (keeping lower-drop probability 0.58) and price per token from 0 to 0.12. Stars mark the nominal setting; white contours delimit positive improvement above \(10^{-5}\). Colour is shared across the gain panels.}
+\label{fig:quantisation}
+\end{figure}
+At nominal prior 0.38, the first acquisition switches from spatial to stopping on the grid at prices 0.0900 (bit) and 0.0915 (continuous), sampled in steps of 0.0015. At nominal price 0.045, the first spatial purchase appears at prior 0.20 and 0.19 respectively (prior grid step 0.01). In the high-prior region, the adaptive policy can coincide with a fixed design even while acquiring spatial. Free information also removes the cost advantage. Precise-first was evaluated at every point but never selected on this grid; ties are broken toward spatial first among purchases. These are model-specific boundaries, not claims about trading data.

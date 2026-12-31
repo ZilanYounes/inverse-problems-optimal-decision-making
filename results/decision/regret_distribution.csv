@@ -1,0 +1,14 @@
+policy,paired_regret,frequency
+fixed,-2.09,74
+fixed,-1.09,262
+fixed,-0.09,24288
+fixed,0.135,22359
+fixed,0.91,1968
+fixed,1.91,1049
+d_opt,0.0,27641
+d_opt,0.225,22359
+greedy,-0.045,16961
+greedy,0.0,10680
+greedy,0.18,13710
+greedy,0.225,8649
+exact,0.0,50000

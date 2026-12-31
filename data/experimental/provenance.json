@@ -1,0 +1,28 @@
+{
+  "experiment": "Cyprus University of Technology, MEM222, scheduled 2026-10-06",
+  "run_ids": ["A", "B", "C"],
+  "sources": {
+    "primary": "Original lab report (2026), Appendix C: photograph of Table 1 (p. 25) and handwritten notebook (pp. 26–27)",
+    "secondary": "Original lab report (2026), Table 2 and Figs. 1–9; companion workbook, Πρωτογενή!A15:H23 and B6:D10",
+    "dependency": "The PDF results and workbook share the same primary observations."
+  },
+  "fields": {
+    "sensor": {"unit": "1", "role": "observed identifier", "definition": "Sensor numbers 1 to 9, hot to cold", "source": "Photographed Table 1, p. 25"},
+    "x_mm": {"unit": "mm", "role": "nominal geometry", "definition": "Distance from T1; not distance from the physical hot face", "source": "Sketch below photographed Table 1, p. 25, and apparatus Fig. 3, p. 9"},
+    "section": {"unit": "1", "role": "assignment", "definition": "Section containing each sensor", "source": "Apparatus Fig. 3 and text, p. 9"},
+    "A_degC": {"unit": "degC", "role": "observed", "definition": "Left temperature column", "source": "Photographed Table 1, p. 25", "ambiguity": "First entry overwritten; 68.0 is consistent with the final 32.4 and notebook mean drop 4.45"},
+    "B_degC": {"unit": "degC", "role": "observed", "definition": "Right temperature column", "source": "Photographed Table 1, p. 25"},
+    "C_degC": {"unit": "degC", "role": "observed", "definition": "Test 3 temperature column", "source": "Notebook, p. 26"},
+    "run": {"unit": "1", "role": "record identifier", "definition": "A, B or C in temperature order given above", "source": "Lab report Table 2"},
+    "baseline_electrical_W": {"unit": "W", "role": "reported electrical reading", "definition": "36, 53, 47; baseline calculation convention", "source": "Notebook numerical substitutions, p. 26"},
+    "alternative_electrical_W": {"unit": "W", "role": "reported electrical alternative", "definition": "37, 54, 47; C has one reading repeated for the scenario", "source": "Photographed Table 1 heading, p. 25, and Test 3, p. 26"}
+  },
+  "apparatus": {
+    "diameter_mm": {"value": 25, "unit": "mm", "role": "nominal", "source": "Photographed Table 1, p. 25; 25/25/25"},
+    "material": {"value": "Bronze / bronze / bronze", "role": "documented label", "source": "Photographed Table 1, p. 25; grade not supplied"},
+    "reference_conductivity": {"value": 113, "unit": "W/(m K)", "reference_degC": 20, "role": "teaching comparison", "source": "Photographed Table 1, p. 25"},
+    "interface_brackets_mm": {"value": [[20, 30], [50, 60]], "unit": "mm", "role": "schematic bracket", "source": "Apparatus Fig. 3, p. 9"},
+    "ambiguous_model_plate": "Report names WL 372; handout control panel illustration on p. 9 reads WL 370. Serial/model plate of the tested unit is unavailable."
+  },
+  "missing": ["instrument calibration", "raw power log", "stabilisation time series", "measured dimensions", "exact interface positions", "axial heat flow", "ambient temperature", "water flow and inlet/outlet temperatures", "independent repetitions at matching conditions", "standalone handout or lab photographs beyond PDF"]
+}

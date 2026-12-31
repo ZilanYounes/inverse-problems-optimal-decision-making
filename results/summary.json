@@ -1,0 +1,101 @@
+{
+  "sample": {
+    "runs": 3,
+    "temperatures": 27
+  },
+  "low_rank": {
+    "sensor_centred": 0.9907924853646438,
+    "first_sensor_referenced": 0.9992612171408637,
+    "detrended": 0.9804255504044169,
+    "successive_differences": 0.9935643337379134,
+    "endpoint_normalised_run_centred": 0.999241548646921,
+    "run_centred": 0.9991260865792171,
+    "linear_share": 0.9655979826313648,
+    "rank1_rmse_K": 0.5482941113402381,
+    "line_rmse_K": 3.4401021015568425
+  },
+  "singular_values_K": [
+    96.33218440888976,
+    2.7759875884602425,
+    0.640941952937244
+  ],
+  "detrended_singular_values_K": [
+    17.699480721839848,
+    2.4174230931289187,
+    0.640792035447971
+  ],
+  "aggregate_fit_rmse_K": [
+    3.4401021015568425,
+    3.1887327213845262,
+    0.46864659353251514
+  ],
+  "holdout_rmse_K": {
+    "straight_line": 4.498849059164227,
+    "shared_template": 1.5602771701754463
+  },
+  "power_shape_baseline_rmse_K": 3.323245913990975,
+  "geometry_condition_numbers": [
+    3.942057310556577,
+    8.381217934666717,
+    14.03600393616139
+  ],
+  "physical_temperature_jacobian_rank": 6,
+  "physical_singular_values": [
+    87.5199935164987,
+    13.07194615567011,
+    4.613686031377529,
+    3.761638578376185,
+    3.349518540693319,
+    1.0521219331778646,
+    5.139651475520402e-16
+  ],
+  "m2_orbit_sse_span_K2": 4.440892098500626e-15,
+  "synthetic_exact_k_W_mK": [
+    179.9999999999997,
+    113.00000000000011,
+    149.99999999999977
+  ],
+  "synthetic_exact_R_K_W": [
+    0.5799999999999985,
+    0.6399999999999993
+  ],
+  "synthetic_loss": {
+    "beta": 0.138456349785006,
+    "loss_q_in_W": 37.595355575843186,
+    "loss_q_out_W": 33.94141784854822,
+    "loss_apparent_k": 120.13902661657886,
+    "loss_bias_percent": 6.317722669538806
+  },
+  "design_winner": {
+    "x1_mm": 24,
+    "x2_mm": 26,
+    "quotient_logdet": 30.5150718265902
+  },
+  "design_tied_pairs": [
+    {
+      "x1_mm": 24,
+      "x2_mm": 26,
+      "quotient_logdet": 30.5150718265902
+    },
+    {
+      "x1_mm": 24,
+      "x2_mm": 54,
+      "quotient_logdet": 30.515071826590194
+    },
+    {
+      "x1_mm": 24,
+      "x2_mm": 56,
+      "quotient_logdet": 30.515071826590194
+    },
+    {
+      "x1_mm": 26,
+      "x2_mm": 56,
+      "quotient_logdet": 30.51507182659019
+    },
+    {
+      "x1_mm": 54,
+      "x2_mm": 56,
+      "quotient_logdet": 30.515071826590194
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+[geometry]
+interfaces_mm = [25.0, 55.0]
+interface_shifts_mm = [-4.0, 0.0, 4.0]
+diameter_factors = [0.98, 1.0, 1.02]
+
+[scenario]
+seed = 20261230
+trials = 3000
+temperature_noise_K = [0.1, 0.5, 1.0]
+design_noise_K = 0.5
+flow_noise_W = 0.5
+low_flow_noise_W = 2.0
+profile_flows_W = [8.0, 72.0]
+
+[synthetic]
+hot_degC = 86.0
+cold_degC = 35.0
+ambient_degC = 22.0
+flow_W = 18.0
+conductivities_W_mK = [180.0, 113.0, 150.0]
+contacts_K_W = [0.58, 0.64]
+loss_conductance_W_mK = 1.2
+noisy_heating_multipliers = [0.75, 1.25]
+design_grid_mm = [5, 12, 18, 22, 24, 26, 28, 32, 38, 42, 48, 52, 54, 56, 58, 62, 68, 72, 78]
+convergence_intervals = [8, 16, 32, 64, 128]

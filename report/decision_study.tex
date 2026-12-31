@@ -1,0 +1,161 @@
+\clearpage
+\section{Bayesian inference along the scale orbit}
+\label{sec:bayes}
+Write \(\eta=(T_0,D_1,D_2,D_3,J_1,J_2)\) and \(s=\log(q/q_0)\). At fixed geometry the temperature likelihood has the form \(p(y\mid\eta,s)=p(y\mid\eta)\). For a proper prior,
+\[
+  \pi(\eta,s\mid y)=\pi(s\mid\eta)\,
+  \frac{p(y\mid\eta)\pi_\eta(\eta)}{\int p(y\mid z)\pi_\eta(z)\,\mathrm dz}.
+\]
+If \(s\) and \(\eta\) are independent a priori, \(\pi(s\mid y)=\pi(s)\), even with dense noiseless temperatures. A dependent prior can transfer information from \(\eta\) into \(s\) through the assumed conditional distribution. In either case the likelihood is flat in \(s\) at fixed \(\eta\). This is a distinction between Bayesian precision and structural identifiability \cite{stuart,raue}. At known area, \(\log k_j=\log(q_0\ell_j/A)+s-\log D_j\). A tight posterior for one conductivity can therefore inherit scale precision from a tight prior.
+
+\subsection{Conjugate benchmark for the insert}
+Set \(r=\log(D_2/(9\,\mathrm K))\) and \(s=\log(q/(19\,\mathrm W))\), where the denominators are synthetic references. Define \(w=s-r\) and \(k_0=19\,\mathrm W\,\ell_2/(A\,9\,\mathrm K)\), so \(k_2=k_0\exp(w)\). A log-drop proxy has mean \(r\) and standard deviation 0.07. An independent log-heat-rate channel has mean \(s\) and standard deviation 0.09. These dimensionless errors describe multiplicative measurement scenarios. The numerical starting datum is a synthetic log drop of 0.06. The four proper normal priors over \((r,s)\) hold the log-drop standard deviation at 0.18, vary the scale standard deviation from 0.05 to 0.45, and include correlation 0.65 in one case. A broad shifted prior also changes the scale mean to 0.10. These choices expose the contribution of the prior before assuming access to an absolute reading.
+
+Let \(X\sim N(m,\Sigma)\) and \(Y=h^\top X+\epsilon\), where \(\epsilon\sim N(0,\tau^2)\) independently. Put \(b=\Sigma h\) and \(v=h^\top\Sigma h+\tau^2\). Since \(X-m-b(Y-h^\top m)/v\) has zero covariance with \(Y\), joint normality gives independence and yields
+\begin{equation}
+ m'=m+b(y-h^\top m)/v,\qquad \Sigma'=\Sigma-bb^\top/v .
+ \label{eq:gauss_update}
+\end{equation}
+For a linear target \(u^\top X\), its squared-error Bayes risk is \(u^\top\Sigma u\); the value of sampling is \((u^\top b)^2/v\). The likelihood contributes Fisher information \(hh^\top/\tau^2\), and the entropy reduction for the entire state is \(\tfrac12\log(1+h^\top\Sigma h/\tau^2)\) nats. The Fisher matrix concerns the experiment, the covariance combines prior and likelihood, and the risk reduction depends on the target direction. For a known \(h,\tau\), the covariance update is independent of the recorded value. By backward induction, with fixed acquisition menus, a deterministic schedule can attain the optimum for this Gaussian squared-error problem. A realisation-dependent schedule cannot lower it further.
+
+Under the reference prior the extra log-drop reading has EVSI \(\DecisionRepEV\) and the extra log-flow reading has EVSI \(\DecisionFlowEV\) for log-conductivity under squared error. The ranking reverses for the tight scale prior. Independent repeat readings make the drop precision increase by \(1/\tau^2\) per reading and leave the scale variance unchanged. With a span of both coordinates, both variances can tend to zero in the vanishing-noise limit. For a fixed channel, EVSI decreases with increasing noise and tends to zero as noise diverges. In the zero-noise limit the remaining uncertainty is the conditional variance in directions orthogonal to the Gaussian projection.
+
+\clearpage
+\begin{figure}[H]
+\centering\includegraphics[width=\linewidth]{07_posterior_and_scale.pdf}
+\caption{Synthetic conjugate benchmark. A shows relative density contours in physical log coordinates. B compares marginal scale intervals. C shows posterior log-conductivity uncertainty before and after a log-flow reading. D compares exact squared-error values of those channels over the four prior specifications.}
+\end{figure}
+
+\section{Terminal decision rules}
+\label{sec:decision}
+An inference procedure returns a conditional distribution. A prediction describes a future observation. A decision selects an action \(a\in\mathcal A\) that minimises the posterior expected loss \(\mathbb E[L(a,\theta)\mid\mathcal D]\) given the recorded history \(\mathcal D\) and an explicitly specified utility model \cite{berger}. Here the unknown state includes the effective drop and absolute heat rate. For estimating \(k_2\), actions are positive real numbers. Completing the square gives the posterior mean under squared error. The left and right derivatives of expected absolute error give a posterior median. If \(w\mid\mathcal D\sim N(m_w,v_w)\), these actions are \(k_0 e^{m_w+v_w/2}\) and \(k_0e^{m_w}\), respectively. The squared-error risk is the lognormal variance \((k_0 e^{m_w+v_w/2})^2(e^{v_w}-1)\). To obtain the absolute risk, split the first moment at the median. Exponential tilting of the normal density gives
+\[
+  \min_a\mathbb E|k_2-a|=k_0e^{m_w+v_w/2}\bigl(2\Phi(\sqrt{v_w})-1\bigr).
+\]
+For the reference prior the mean and median are approximately 125.21 and 122.47~\unitsk. The broad shifted prior raises them to 150.09 and 135.35~\unitsk. These are synthetic posterior actions.
+
+For a separate classification problem, let \(E=\{k_2>145~\unitsk\}\) and the actions be pass and flag. The threshold lies between the largest low-event state and the high-conductivity state in the nominal grid and creates a nontrivial decision about that state. It has no role as an engineering safety limit. With false-positive loss \(\ell_+=1\) and false-negative loss \(\ell_-=2\), flag when \(p=\Pr(E\mid\mathcal D)>\ell_+/(\ell_++\ell_-)=1/3\). The Bayes risk is \(\min\{\ell_-p,\ell_+(1-p)\}\). The entropic criterion \(\gamma^{-1}\log\mathbb E[e^{\gamma L}]\) replaces \(\ell_+,\ell_-\) in the threshold by \(\exp(\gamma\ell_+)-1,\exp(\gamma\ell_-)-1\). At \(\gamma=0.7\) it flags above \(\DecisionEntropic\), instead of one third. After the nominal spatial bit 0, \(p\simeq0.3323\), so the criteria choose different terminal actions. The acquisition study below optimises expected loss. It separately reports the realised tail.
+
+\clearpage
+\section{A finite thermal acquisition experiment}
+\label{sec:finite}
+The finite state consists of two levels of each factor. The insert drops are 7.5 and 10.5~K, with the first contact jump increasing from 8 to 10~K in the higher-drop state. The remaining drops are fixed. The scale factor takes heat rates of 16 and 22~W. The prior has \(\Pr(\text{lower drop})=0.58\) and \(\Pr(\text{higher flow})=0.38\) independently. At nominal geometry, the conductivities across the four states are approximately 130.4, 179.3, 93.1 and 128.1~\unitsk\ in order of increasing drop and then increasing heat rate. The event occurs in the lower-drop, higher-flow state. The synthetic choices resolve feasible observation paths on a finite grid. No error distribution or prior has been estimated from the MEM222 runs.
+
+\begin{table}[H]
+\centering
+\caption{Synthetic channels. Listed SDs apply to the analogue statistic, before quantisation. Each channel may be used once. The repeated observation has its own independent noise.}
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Channel & Analogue statistic & Assumed SD & Tokens\\
+\midrule
+Spatial & \(-T(40\,\mathrm{mm})\) & 1.80~K & 1\\
+Interface & \(T(24\,\mathrm{mm})-T(26\,\mathrm{mm})\) & 1.30~K & 2\\
+Repeat & Independent second \(-T(40\,\mathrm{mm})\) & 1.80~K & 1\\
+Higher heat & \(-T(40\,\mathrm{mm})\), relative rate \(1.30\) & 1.45~K & 3\\
+Heat rate & Absolute \(q\) & 2.50~W & 3\\
+Precise heat rate & Absolute \(q\) & 1.25~W & 5\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The nominal two scenario means for a given statistic define a midpoint cut \(t_e\). Observing latent \(\theta\) through zero-mean Gaussian noise SD \(\sigma_e\) then quantising gives
+\[
+p_e(\theta)=\Pr(Y_e=1\mid\theta)=\Phi\big((\mu_e(\theta)-t_e)/\sigma_e\big).
+\]
+The cuts remain fixed across evaluation scenarios. The contrast is modelled directly with the stated contrast error. Relative heating multiplies temperature drops and leaves the hot-reference temperature fixed as a synthetic convention. With a factorised prior and the nominal likelihood, any set of temperature channels has zero mutual information with the heat-rate coordinate. The absolute channels act on the scale. The fixture and temperatures are held fixed within each synthetic state; sharing an offset or noise term would invalidate the conditional-independence assumption used by the policy solver.
+
+\section{Expected value of information}
+Given current Bayes risk \(R(\mathcal D)=\min_a\mathbb E[L(a,\theta)\mid\mathcal D]\), a prospective acquisition \(e\) has
+\begin{equation}
+ \operatorname{EVSI}(e)=R(\mathcal D)-
+  \mathbb E_{Y_e\mid\mathcal D}R(\mathcal D,Y_e).
+\end{equation}
+A decision rule can always ignore the new reading, proving non-negativity by iterated expectation. Equivalently, conditional Bayes risk is the minimum of affine functions of the posterior, hence concave. Jensen's inequality gives the same conclusion. For a set \(S\), joint outcomes have likelihood \(\prod_{e\in S}p_e(\theta)^{y_e}(1-p_e(\theta))^{1-y_e}\). We sum the smaller mass-weighted loss over outcomes. Net value subtracts \(\lambda\sum_{e\in S}c_e\), for token costs \(c_e\) and \(\lambda=\DecisionPrice\) loss units per token at baseline. This gives compatible units with no assumed market prices.
+
+Nominal gross EVSI is \(\DecisionSpatialEV\) for spatial alone, \(\DecisionSingleFlowEV\) for heat rate alone and \(\DecisionPairEV\) for the pair. Both spatial outcomes on their own leave the posterior below the flag threshold. The strict inequality between the heat-rate marginal gain with and without the spatial channel is a counterexample to submodularity of this decision value. It also explains why rankings by mutual information or by one-step EVSI can miss useful combinations \cite{blackwell,chaloner}.
+
+\clearpage
+\begin{figure}[H]
+\centering\includegraphics[width=\linewidth]{08_value_and_allocation.pdf}
+\caption{Synthetic value and optimisation. A reports gross and net values at the reference price. B plots mutual information and decision value for all nonempty subsets, including subsets beyond the main budget. C and D show policy frontiers. D shows the decision transition range; the full numerical sweep is included in the repository.}
+\end{figure}
+
+\section{Budgeted design and acquisition with stopping}
+The fixed design minimises \(R_S+\lambda\sum_{e\in S}c_e\) over subsets with total tokens at most \(B\). Exhaustive enumeration costs at most \(O(Km3^m)\) arithmetic for \(K\) states and \(m\) binary channels, since \(\sum_{S}2^{|S|}=3^m\). The fixed optimum can leave tokens unused. The D-optimal comparator instead maximises \(\log\det(I_2+\sum_{e\in S} I_e)\), with Bernoulli Fisher \(I_e=\nabla p_e\nabla p_e^\top/[p_e(1-p_e)]\) at the midpoint. The two coordinates interpolate the drop and flow levels. The identity gives a dimensionless unit ridge. The D-optimal criterion uses the common token cap, while its objective assigns no explicit penalty to expenditure. We evaluate its realised decisions using the same loss and acquisition price as the other policies.
+
+The sequential state consists of the revealed channel bits, unqueried channels and remaining tokens. The posterior and token balance follow from the history \(h\). At each state choose to stop or buy any affordable unused channel \cite{bellman}. The Bellman equation is
+\begin{equation}
+ V(h)=\min\left\{R(h),\ \min_{e\text{ affordable}}\left[\lambda c_e+
+   \sum_{y\in\{0,1\}}\Pr(y\mid h,e)V(h,e,y)\right]\right\}.
+ \label{eq:bellman}
+\end{equation}
+Induction on the number of unqueried channels proves exactness. The implementation uses joint masses and a memoised history in \(\{-1,0,1\}^m\). This avoids division on null branches and merges equivalent observation orders. At most \(3^m\) histories are reachable; scanning the catalogue and recomputing each joint mass gives an \(O(Km3^m)\) arithmetic bound and \(O(3^m)\) cached values at a fixed horizon. A finite two-step lookahead replans after each observation. The one-step policy stops when no single next reading yields positive net value. For larger catalogues a truncated lookahead is feasible without a general approximation guarantee.
+
+\clearpage
+\begin{figure}[H]
+\centering\includegraphics[width=\linewidth]{09_sequential_policy.pdf}
+\caption{A gives the exact nominal rule. Edge labels are acquired bits and displayed probabilities are conditional on the path. B separates expected expenditure and terminal loss. The two-step policy agrees with the exact rule at six tokens.}
+\end{figure}
+
+\subsection{Policy comparisons at the reference budget}
+The exact fixed design buys spatial and ordinary heat rate and spends four tokens. The exact sequential rule spends one token for spatial, then buys precise heat rate only on bit 0, which occurs with probability \(\DecisionContinueProb\). It passes immediately on bit 1. The greedy policy buys precise heat rate first. Extra budget can hurt a heuristic when access to a more expensive reading changes its first choice. For example, greedy loss rises from about 0.3315 at four tokens to 0.3920 at five. The best exact risk cannot rise, because a larger budget preserves all previously feasible policies. Random acquisition selects uniformly among the affordable remaining channels and stops when the menu runs out. At reference prices its nominal expected total loss exceeds the stop baseline.
+
+\begin{table}[H]
+\centering
+\caption{Exact nominal terminal loss, expenditure, total loss and error frequency at six tokens. The first three numeric columns are in hypothetical decision-loss units. Error frequency ignores asymmetric severity.}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Policy & Terminal & Expenditure & Total & Error frequency\\
+\midrule
+\PolicyStop
+\PolicyRandom
+\PolicyFixed
+\PolicyDopt
+\PolicyGreedy
+\PolicyLookahead
+\PolicyExact
+\PolicyRobust
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+\subsection{Decision equivalence versus always buying both}
+The two relevant bits form four potential observation pairs, even when the second bit is not revealed to the adaptive policy. Exhaustive evaluation under the nominal model gives:
+\begin{center}
+\begin{tabular}{@{}ccrrll@{}}
+\toprule
+Spatial & Precise & Joint probability & Posterior event & Always both & Adaptive\\
+\midrule
+0 & 0 & 0.3421 & 0.0044 & pass & pass\\
+0 & 1 & 0.2114 & 0.8628 & flag & flag\\
+1 & 0 & 0.2759 & 0.0011 & pass & pass\\
+1 & 1 & 0.1705 & 0.2121 & pass & pass\\
+\bottomrule
+\end{tabular}
+\end{center}
+When spatial is 1, every potential precise outcome implies pass; the adaptive rule therefore obtains exactly the same terminal decisions without observing the precise bit. The skip probability is 0.446475, so the exact expected saving is \(5(0.045)(0.446475)=0.100457\) loss units (2.2324 tokens). The always-both design is not the best fixed design in the full six-channel menu. Its exact loss 0.3750 is a separate comparison; against the best fixed design (0.3581), adaptation improves total by 23.4\%.
+
+\input{quantisation_study.tex}
+
+\clearpage
+\section{Minimax design and scenario uncertainty}
+\label{sec:robust}
+The uncertainty set contains seven named scenarios, using the nominal model plus noisier channels with a diffuse prior, two environmental curvature magnitudes with a flow offset, shifted interfaces, a shifted prior and a higher cost per token. The 1.1 and 2.3~K peak curvature offsets represent departures from a lossless profile, using \(-c\,4(x/L)(1-x/L)\). They parameterise observation-model stress rather than calibrating lateral loss. The shifted joins change sampled temperatures and the statewise physical conversion for the insert. The 0.6~W flow offset probes calibration error. A separate combined shift is evaluated outside the robust design set. The bounds represent declared hypothetical perturbations around a nominal physical model.
+
+For a fixed design \(S\), let \(z_y\in[0,1]\) be the probability of flagging after outcome \(y\). In scenario \(i\), let the pass and flag joint risks be \(g_{iy0}\) and \(g_{iy1}\). With scenario price \(\lambda_i\), the cost-inclusive expected loss is \(b_i+\sum_y A_{iy}z_y\), where \(b_i=\lambda_i\sum_{e\in S}c_e+\sum_y g_{iy0}\) and \(A_{iy}=g_{iy1}-g_{iy0}\). The minimax linear programme chooses \(z\) and \(t\) with \(b_i+(Az)_i\le t\) and minimises \(t\). Its dual lower bound maximises \(\pi^\top b+\sum_y\min\{0,(\pi^\top A)_y\}\) over distributions \(\pi\) on the scenario set. The bound follows by taking a mixture of the scenario inequalities and then minimising over the unit box. Linear-programming duality gives equality. Solving this programme for each feasible subset provides the global optimum among deterministic fixed designs with possibly random terminal actions. The same worst-case value extends over mixtures of the declared data-generating models for every fixed rule.
+
+The optimal fixed subset is again spatial plus ordinary heat rate. It flags on bits \((0,1)\) and flags with probability \(\DecisionRobustFlag\) on \((1,1)\). Its worst in-set expected loss is \(\DecisionWorstRobust\), compared with \(\DecisionWorstFixed\) for the nominal fixed rule. Its nominal loss increases to \(\DecisionNomRobust\). The worst in-set loss of the nominal exact adaptive policy is lower, \(\DecisionWorstExact\). The minimax result applies to fixed designs. Robust adaptive acquisition, randomisation over designs and distributions outside the declared set could change the ordering. On the combined outside-set case, the adaptive and robust fixed totals are \(\DecisionHoldExact\) and \(\DecisionHoldRobust\), respectively. Baseline stopping costs 0.2800 in that case, illustrating the cost of model misspecification.
+
+\begin{figure}[H]
+\centering\includegraphics[width=.94\linewidth]{10_policy_robustness.pdf}
+\caption{A compares exact excess loss relative to the scenario-aware optimum. B combines exact nominal mean loss with simulated mean loss in the worst 5\% of worlds. C shows the paired distribution of world-level excess loss. D gives Monte Carlo intervals and exact reference levels (dotted).}
+\end{figure}
+
+\clearpage
+\section{Simulation protocol and verification}
+For each scenario, draw hidden state \(\theta_i\) from the declared prior and independent conditional potential bits for each channel. Policies receive only the history they have purchased. The evaluator alone sees the hidden state and applies the terminal loss and expenditure. All policies share the same state and channel outcomes within a world. Independent auxiliary uniforms implement random acquisition and probabilistic terminal actions. A separate seed supports development feasibility runs. The production comparison uses \(\DecisionTrials\) independent worlds per scenario and eight scenarios, with identical catalogue and budget constraints across policies.
+
+The scenario-aware benchmark knows the scenario law and price and solves Equation~\eqref{eq:bellman}. It has access to the same observation menu, without access to the true state or future bits. We define regret as expected total loss in excess of this benchmark. Individual paired losses may be smaller than the oracle's realised loss in a world. For a paired difference \(d_i\), Monte Carlo uncertainty is estimated using sample standard deviation divided by \(\sqrt n\), with the pointwise normal interval \(\bar d\pm1.96\widehat{\mathrm{SE}}\). Tail loss is the empirical upper expected shortfall at 95\%, counting fractional mass at the cut when required. For the nominal experiment the exact adaptive improvement is \(\DecisionDelta\) with Monte Carlo interval [\DecisionLow, \DecisionHigh]. Its nominal upper-tail mean is \(\DecisionTailExact\), compared with \(\DecisionTailFixed\) for the exact fixed design. These intervals and tails refer to specified synthetic worlds.
+
+Numerical cross-checks rebuild the likelihood from direct section traversal and a separately evaluated Gaussian CDF. A normalised-posterior recursion independently reproduces the Bellman values. Explicit outcome summation checks static risk, and an independently solved dual checks the minimax result across subsets. Gaussian quadrature reproduces the log-conductivity posterior moments. Automated checks cover state-transition feasibility, conditional expectations, uninformative and perfect channels, zero and prohibitive prices, posterior and EVSI limits, observation-order invariance, leakage and reproducible paired draws.

@@ -1,0 +1,285 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=23mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,xcolor,fancyhdr,microtype,float}
+\usepackage[colorlinks=true,linkcolor=teal!55!black,urlcolor=teal!65!black,
+  citecolor=teal!60!black,pdftitle={Inverse Problems and Optimal Decision-Making under Partial Information},
+  pdfauthor={Zilan Younes}]{hyperref}
+\definecolor{ink}{HTML}{182634}
+\definecolor{accent}{HTML}{006B66}
+\definecolor{muted}{HTML}{42576A}
+\graphicspath{{../figures/}}
+\input{computed.tex}
+\input{decision_computed.tex}
+\input{quantisation_computed.tex}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{muted} INVERSE PROBLEMS AND DECISION-MAKING}
+\fancyhead[R]{\small\sffamily\color{muted} ZILAN YOUNES}
+\fancyfoot[R]{\small\sffamily\color{muted}\thepage}
+\setlength{\headheight}{15pt}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\newcommand{\unitsk}{\ensuremath{\mathrm{W\,m^{-1}\,K^{-1}}}}
+\newcommand{\unitR}{\ensuremath{\mathrm{K\,W^{-1}}}}
+\newcommand{\sse}{\mathrm{SSE}}
+\begin{document}
+\thispagestyle{plain}
+\vspace*{-3mm}
+{\small\sffamily\bfseries\color{accent} COMPUTATIONAL RESEARCH REPORT\par}
+\vspace{2mm}
+{\fontsize{20}{24}\selectfont\bfseries\color{ink}\raggedright Inverse Problems and Optimal\newline Decision-Making under Partial Information\par}
+\vspace{1mm}
+{\large\color{muted} Cost-constrained Bayesian acquisition and structural identifiability\par}
+\vspace{2mm}
+{\large\bfseries Zilan Younes\par}
+{\small Mechanical Engineering and Materials Science, Cyprus University of Technology\par}
+\vspace{2mm}
+\textcolor{accent}{\rule{\linewidth}{0.8pt}}
+
+\section*{Abstract}
+\textbf{When is it worth buying a cheap signal so you can decide whether to pay for a better one?}
+With a six-token cap, an exact Bayesian policy buys a cheap spatial bit before selectively buying a precise heat-rate bit. In a six-channel synthetic experiment, expected total loss falls from \DecisionFixed\ to \DecisionExact\ (23.4\%) versus the best fixed design. Keeping the continuous spatial reading in a matched two-channel experiment preserves the cheap-first policy but narrows its advantage. A combined model shift makes stopping better than the nominal policy. Three laboratory heat-transfer profiles motivate this decision problem through a physical scale ambiguity; the decision assumptions are synthetic.
+
+\section*{Executive summary}
+{\centering\includegraphics[width=\linewidth]{00_policy_tree.pdf}\par}
+\vspace{-2mm}
+\textbf{Nominal, six-channel reference (exact expected loss).} Values are hypothetical loss units, with measurement cost included in total.\par
+{\centering\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Policy & Terminal & Cost & Total\\
+\midrule
+\ExecutiveStop
+\ExecutiveFixed
+\ExecutiveBoth
+\ExecutiveAdaptive
+\bottomrule
+\end{tabular}\par}
+The fixed optimum buys spatial and ordinary heat rate. Adaptive acquisition lowers terminal loss by 0.0732 and spending by 0.0105 (unrounded improvement 0.0836). Compared with always buying spatial and precise heat rate, the adaptive policy has identical terminal decisions on all four potential bit pairs. It skips the precise reading 44.6\% of the time, saving 0.1005 expected loss units.
+
+\textbf{Failure case.} In the combined outside-set stress case, frozen nominal adaptive loss is \DecisionHoldExact\ versus 0.2800 for stopping: 0.1680 terminal loss plus 0.1826 acquisition cost. The event prior drops from 0.2204 to 0.14; noise SDs and token price rise 25\%, and geometry, curvature and flow bias shift. The smaller gain from information no longer covers its expenditure. These are stipulated shifts, not measured performance.
+\clearpage
+\section{Research question and experimental record}
+How should a decision-maker allocate a limited budget when the experimental likelihood reveals some combinations of parameters and leaves others ambiguous? The coursework dataset anchors the physical identifiability analysis \cite{lab,workbook}. The Gaussian benchmark and finite acquisition study deliberately specify their own likelihoods, priors, loss and cost schedules. This design makes each decision result traceable to a stated experiment and makes it possible to measure the effect of replacing its assumptions.
+
+The report identifies a GUNT WL 372 family apparatus with a heater, a central insert and a water-cooled section \cite{lab,gunt}. The laboratory handout's control-panel illustration \cite{handout} reads WL~370, and there is no serial plate for the unit used. The recorded configuration marks all three sections as bronze and gives a nominal diameter of 25~mm throughout. The alloy grade and measured dimensions are unavailable. The report's general course schedule says copper, so the photographed specimen table governs the material label. The teaching comparator of 113~\unitsk\ at 20~\(^\circ\)C is a contextual figure from the specimen sheet.
+
+\subsection{Data lineage and ambiguities}
+The coordinate begins at the first sensor. Nominal positions extend from 0 to 80~mm in increments of 10~mm. Sensors 1--3, 4--6 and 7--9 lie in the hot, insert and cold sections. The two joins lie in the gaps 20--30 and 50--60~mm in the schematic. Approximate midpoints of 25 and 55~mm define the baseline. The measured span excludes the region beyond the outermost sensors.
+
+The left and right temperature columns photographed on p.~25 of the original report give runs A and B. The notebook's \emph{Test 3} on p.~26 gives run C. The overwritten first entry of A was transcribed as 68.0~\(^\circ\)C, consistent with the end reading of 32.4~\(^\circ\)C and the notebook's mean step of 4.45~K. The adjacent-drop columns in the photograph are ordered B then A even though the temperatures are ordered A then B. For example, 0.1~K belongs to B and 1.7~K to A. All drops are recomputed from temperatures. The 10~mm spacing is taken from the diagram because the table's individual distance cells were left blank. The diagram and the handwritten graph are schematic evidence for layout.
+
+The photographed heading records 36/37~W and 53/54~W. The notebook substitutes 36 and 53~W and labels the third run 47~W. Parts of the arithmetic are crossed out. The baseline uses 36, 53 and 47~W to reproduce the laboratory convention. All four A/B combinations are propagated, with C fixed. The workbook and report derive from the same measurements, and no separate power log resolves the readings. Neither source supplies a calibration certificate, time series for checking steady state, axial calorimetry, ambient temperature, coolant temperatures and flow, or repeated measurements under matched settings.
+
+\begin{figure}[!ht]
+\centering\includegraphics[width=\linewidth]{01_observations.pdf}
+\caption{Original temperature readings and recomputed adjacent drops. Shading marks the two uninstrumented interface brackets. The large drops span finite distances.}
+\label{fig:obs}
+\end{figure}
+
+\section{Forward models}
+\label{sec:forward}
+Let \(A=\pi d^2/4\) be the nominal cross-section, with \(d=0.025\)~m and \(A=\TempArea\times10^{-4}\,\mathrm{m^2}\). Let \(L=0.08\)~m be the analysed length, \(T(x)\) temperature and \(q(x)\) axial heat rate in W, positive towards the cooler. Within a section, Fourier's constitutive law is \(q=-kA T'\), where \(k>0\) is the conductivity. At steady state a balance on \([x,x+\mathrm{d}x]\) gives
+\begin{equation}
+q(x)-q(x+\mathrm{d}x)-g[T(x)-T_a]\,\mathrm{d}x=0+o(\mathrm{d}x),
+\qquad q'=-g(T-T_a),
+\label{eq:balance}
+\end{equation}
+where \(g\) is an effective lateral conductance per unit length in \unitsk, and \(T_a\) is ambient temperature. This assumes one-dimensional conduction and zero internal generation on the analysed segment. For \(g=0\), \(q\) is constant. The electrical power \(P\) is external to this balance. Identifying \(P\) with \(q\) would additionally require that the input all enters the analysed rod axially at steady state.
+
+\subsection{M0--M2. Conduction, sections and interfaces}
+M0 assumes constant \(k,A\) and zero side losses, so \(T(x)=T_0-qx/(kA)\) for \(T(0)=T_0\) and inlet heat rate \(q\). If both boundary temperatures are specified instead, this produces the straight chord and determines \(q\) only when \(k\) is fixed. For the inverse fits, \(T_0\) and the lossless drop are estimated from all nine sensors. The fitted cold temperature is then an output.
+
+For M1 and M2, write \(0=c_0<c_1<c_2<c_3=L\), \(\ell_j=c_j-c_{j-1}\), and
+\[
+ f_j(x)=\min\!\left(1,\max\!\left(0,\frac{x-c_{j-1}}{\ell_j}\right)\right),
+ \qquad H_i(x)=\mathbf{1}_{x\ge c_i}.
+\]
+Each section has constant \(k_j\). Axial flux is conserved across joins. For ideal interfaces M1 enforces continuity. M2 permits a jump via \(q=(T(c_i^-)-T(c_i^+))/R_i\), with total contact resistance \(R_i\ge0\) in \unitR\ and the continuous limit at zero. Integrating \(T'=-q/(Ak_j)\) within each section and summing the jumps gives
+\begin{equation}
+T(x)=T_0-\sum_{j=1}^3 f_j(x)D_j-\sum_{i=1}^2 H_i(x)J_i,
+\quad D_j=\frac{q\ell_j}{Ak_j},\qquad J_i=qR_i.\label{eq:piece}
+\end{equation}
+The corresponding bulk resistances are \(\ell_j/(Ak_j)\). M1 sets both \(J_i=0\). At a join inside a 10~mm gap, the measured drop is the sum of two bulk contributions and the jump under M2. Each inferred jump therefore relies on extrapolating from adjacent section fits. Under M2 the endpoint drop equals \(q[\sum_j\ell_j/(Ak_j)+\sum_iR_i]\). Converting that whole-path resistance into a homogeneous conductivity produces an assembly-level effective quantity. It contains every contribution in the bracket.
+
+\subsection{M3. Distributed loss as a synthetic extension}
+For a homogeneous rod with known endpoint temperatures \(T_h,T_c\), constant \(g\) and known \(T_a\), let \(t=x/L\), \(\theta=T-T_a\) and \(\beta=gL^2/(kA)\). Equation~\eqref{eq:balance} gives \(\theta_{tt}=\beta\theta\). Combining the two exponential solutions to match the endpoints gives
+\begin{equation}
+ \theta(t)=\frac{(T_h-T_a)\sinh(\sqrt\beta(1-t))+
+                  (T_c-T_a)\sinh(\sqrt\beta t)}{\sinh\sqrt\beta}.
+ \label{eq:loss}
+\end{equation}
+The limit as \(\beta\to0\) is the linear chord. A centred finite difference on a uniform grid of \(n\) intervals satisfies
+\( -\theta_{j-1}+(2+\beta/n^2)\theta_j-\theta_{j+1}=0\).
+Its tridiagonal matrix is positive definite with fixed endpoints. Temperature with these conditions depends on \(g/k\) through \(\beta\). Scaling \((g,k)\) by a positive constant leaves \(T\) unchanged and scales both boundary heat rates. This continues to hold sectionwise if all \(g_j,k_j\) scale together and the contacts scale inversely. An absolute nonzero heat-flux boundary condition would break this symmetry. Since the laboratory records supply neither calibrated heat rate nor ambient conditions, M3 is calibrated only with synthetic observations.
+
+\clearpage
+\section{Inverse problem and structural identifiability}
+Let \(y\) be a run's readings and \(X\) the design formed from \(1,-f_j,-H_i\). For M2 the coefficient vector is \(\eta=(T_0,D_1,D_2,D_3,J_1,J_2)^\top\). The criterion is
+\begin{equation}
+\min_{\eta}\ \sse(\eta)=\|y-X\eta\|_2^2,\qquad D_j,J_i\ge0.
+\label{eq:ls}
+\end{equation}
+Raw temperatures give a transparent equal-weight descriptive criterion. An error likelihood would require a calibrated observation model. The scaled fractions in \(X\) keep the parameters in K or \(^\circ\)C and avoid fitting raw metre-scale columns. The implementation uses a least-squares factorisation for OLS and bounded-variable least squares for non-negative drops. Using position in metres instead of \(x/L\) rescales the M0 slope column by \(L\). The scaled designs have two-norm condition numbers about 3.94, 8.38 and 14.04 for M0--M2, respectively. All M2 bulk drops and jumps fitted to these three runs are positive. As an independent check, fitting three section lines reproduces M2 and extrapolating pairs of lines to each assumed join reproduces the fitted jumps. Appendix~\ref{app:derivations} gives the rank and normal-equation arguments.
+
+\subsection{The invariance and its exact extent}
+For any \(\lambda>0\), the transformation
+\begin{equation}
+(q,k_j,R_i)\ \longmapsto\ (\lambda q,\lambda k_j,R_i/\lambda)
+\label{eq:scale}
+\end{equation}
+leaves each \(D_j\) and \(J_i\) in \eqref{eq:piece} unchanged. This establishes a global scale ambiguity even with noiseless dense temperatures. Conversely, for any given positive \(q\) and fixed geometry, the identifiable drops and jumps recover \(k_j=q\ell_j/(AD_j)\) and \(R_i=J_i/q\) when the fitted \(D_j>0\). Hence the orbit in \eqref{eq:scale} exhausts the ambiguity at fixed geometry in the positive interior. A computed zero drop at positive heat rate represents a limiting case of infinite conductivity under this model.
+
+Differentiate Equation~\eqref{eq:piece} using the coordinates
+\[z=(T_0,\log q,\log k_1,\log k_2,\log k_3,\log R_1,\log R_2).\]
+\begin{equation}
+\mathcal J(x)=\big[1,-\sum_j f_jD_j-\sum_iH_iJ_i,\
+ (f_jD_j)_{j=1}^3,\ (-H_iJ_i)_{i=1}^2\big].
+\label{eq:jacobian}
+\end{equation}
+Logs use numeric values in the stated units. The derivatives are invariant to the choice of reference unit. The null direction is \((0,1,1,1,1,-1,-1)^\top\). A synthetic positive parameter point has rank six under a threshold of \(\max(m,n)\epsilon\sigma_1\), with \(m,n\) the matrix dimensions and \(\epsilon\) machine precision. This is structural non-identifiability. Practical non-identifiability can still occur after measuring \(q\), for instance if a narrow sensor span makes a small gradient hard to detect. Ill-conditioning describes amplification of perturbations by a chosen parametrisation or numerical system. In this example the reduced linear fit is well conditioned compared with the singular physical parameterisation.
+
+\begin{figure}[H]
+\centering\includegraphics[width=.90\linewidth]{04_identifiability.pdf}
+\caption{Experimental run A. Left: homogeneous objective after profiling out the intercept. Right: physical values on the M2 orbit. The computed M2 objective varies by approximately \texttt{\ProfileSpan}~K\(^2\) over the plotted sweep (floating-point round-off).}
+\label{fig:ridge}
+\end{figure}
+
+\clearpage
+\section{Experimental results and model comparison}
+\begin{table}[!ht]
+\centering
+\caption{Laboratory-method reproduction conditional on \(q=P\). Conductivities are in \unitsk. Columns correspond to the laboratory methods (described below) and the separate insert slope.}
+\label{tab:lab}
+\begin{tabular}{crrrrrrr}
+\toprule
+Run & \(P\) (W) & Drop (K) & Local mean & From T1 & Three slopes & Endpoint & Insert\\
+\midrule
+A & \PowerA & \DropA & \LabOneA & \LabTwoA & \LabThreeA & \LabFourA & \InsertA\\
+B & \PowerB & \DropB & \LabOneB & \LabTwoB & \LabThreeB & \LabFourB & \InsertB\\
+C & \PowerC & \DropC & \LabOneC & \LabTwoC & \LabThreeC & \LabFourC & \InsertC\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The four laboratory methods divide \(P/A\) by a drop per distance. They use, respectively, each adjacent interval, each interval starting at T1, three section regression slopes, and the full 80~mm span. The first three entries reported for each run are arithmetic means of the component estimates. The insert uses its own regression slope. The equivalent endpoint formula is \(PL/[A(T_1-T_9)]\); it equals \(P/A\) times the 10~mm step divided by the mean adjacent drop. Run B's first drop of 0.1~K produces a local estimate exceeding 10,000~\unitsk. Its reciprocal makes the first two method means unstable. Exact zero would make a quotient undefined. The endpoint sample standard deviation of \EndpointSd~\unitsk\ describes differences across operating conditions and cannot estimate repeatability at a fixed setting.
+
+The interface brackets account for \GapShareA\%, \GapShareB\% and \GapShareC\% of the total measured drops in A, B and C. At nominal join positions, M2 assigns jumps of (\JumpOneA, \JumpTwoA), (\JumpOneB, \JumpTwoB) and (\JumpOneC, \JumpTwoC)~K, respectively. In B, moving both joins independently within the tested brackets gives first-jump values \GeoOneMinB--\GeoOneMaxB~K and second-jump values \GeoTwoMinB--\GeoTwoMaxB~K. These are extrapolated values. When each section has its own line, moving an interface within its bracket preserves the same sampled lines and residuals. The jump changes because the evaluation point for their difference changes. Lateral loss, varying conductivities, sensor offsets or departure from steady state could also influence the fitted steps.
+
+\begin{figure}[!ht]
+\centering\includegraphics[width=\linewidth]{02_fits.pdf}
+\caption{Measured run B with three candidate models. Residual signs use observed minus fitted. M2 permits fitted discontinuities at the schematic join midpoints.}
+\label{fig:fits}
+\end{figure}
+
+Pooled in-sample RMSEs are \MzeroError, \MoneError\ and \MtwoError\ K for M0, M1 and M2, with 2, 4 and 6 fitted coefficients per run. M1's continuity constraint limits its ability to reproduce sharply localised changes with long linear sections. M1 to M2 holds the nominal sections fixed and relaxes continuity. M0 to M2 adds both section-specific slopes and discontinuities. There are only three residual degrees of freedom in each M2 fit. Evidence for the location of the departures is stronger than evidence for the physical mechanism.
+
+\clearpage
+\section{Low-rank structure and conditional prediction}
+Let \(Y\in\mathbb{R}^{3\times9}\) contain runs as rows and \(C=I-\mathbf1\mathbf1^\top/9\). The run-centred matrix is \(Z=YC\). The singular-value decomposition \(Z=U\Sigma V^\top\) gives the best rank-one approximation \(\sigma_1u_1v_1^\top\) in squared Frobenius norm \cite{golub}. The share \(\sigma_1^2/\sum_i\sigma_i^2\) is \RankOneShare\%, with a reconstruction error of \RankOneError~K after restoring each run mean. This describes the observed run-centred temperature array. The rank-one amplitudes have no independent heat-rate calibration.
+
+Let \(v\) be the unit vector proportional to \(x-\bar x\). The straight-line baseline is \(Zvv^\top\). Orthogonality gives a share \(\|Zv\|_2^2/\|Z\|_F^2=\LineShare\%\). In the remainder \(Z(I-vv^\top)\), the first singular component accounts for \DetrendShare\% of its own squared variation. Thus the descending gradient dominates the absolute energy, and a shared spatial deviation remains. Sensor-wise centring gives \SensorShare\%, first-differencing gives \DifferenceShare\%, and run centring followed by division by the endpoint drop gives \NormShare\%. These transformations answer different questions and have different noise covariance. The rank-one reconstruction is descriptive and uses all 27 readings.
+
+\begin{figure}[!ht]
+\centering\includegraphics[width=\linewidth]{03_low_rank.pdf}
+\caption{Run means restored to the rank-one approximation, with observations as points. The detrended singular values refer to a matrix with the fitted spatial line removed from each run.}
+\label{fig:svd}
+\end{figure}
+
+If the shared temperature shape were fixed and its amplitude proportional to the recorded baseline electrical powers, \(Z\) would be approximately \(pa^\top\) for \(p=(36,53,47)^\top\)~W. The least-squares shape is \(a^\top=p^\top Z/(p^\top p)\). Its pooled RMSE is \PowError~K. C has lower electrical power than B and a markedly larger endpoint drop. The tested alternatives preserve that ordering. This weighs against a fixed profile scaled by recorded electrical power alone. Contact state, boundary conditions, losses and measurement errors remain possible explanations.
+
+For a separate conditional check, the prediction target is the seven interior temperatures of a held-out run given only its endpoints and sensor coordinates. The template is the average of the two training profiles after subtracting their hot endpoints and scaling by their observed endpoint drops. Predictions use only the held-out endpoints to restore offset and scale. The mean-shape RMSE across 21 held-out interior predictions is \HoldShape~K versus \HoldLine~K for straight interpolation between the endpoints. This is a small, three-fold within-apparatus comparison. It gives no estimate of out-of-apparatus generalisation or performance when both endpoints must also be predicted.
+
+\clearpage
+\section{Uncertainty and synthetic recovery}
+\label{sec:synthetic}
+Changing 36 to 37~W and 53 to 54~W increases the respective conditional conductivity estimates by 2.78\% and 1.89\%. Choosing these alternatives changes no fitted temperature in M0--M2. Across geometry scenarios, both join midpoints are shifted independently by up to 4~mm and the diameter is varied by \(\pm2\%\). The nominal power-based insert slope is unaffected by join shifts within the gaps. Its conditional conductivity varies inversely as \(d^2\). These ranges are scenarios with no probability attached.
+
+For temperature sensitivity, the experiment is perturbed with independent Gaussian errors of SD 0.1, 0.5 or 1.0~K and a reproducible 3,000 draws per level. These SDs are stipulated. Each perturbation refits the unconstrained M2 temperature combinations to show instability and expose sign reversals. In B the first step is only 0.1~K, so even the 0.1~K scenario has substantial probability of reversing the measured order. For independent sensor errors with covariance \(\sigma^2 I\), a linear transformation \(B\) changes it to \(\sigma^2 BB^\top\). Adjacent differences have diagonal \(2\sigma^2\) and neighbouring covariance \(-\sigma^2\). Referencing all readings to T1 instead produces off-diagonal \(+\sigma^2\). Run centring induces covariance \(\sigma^2 C\), with rank eight. An additive run-wide offset cancels under these transformations. The simulations show scenario sensitivity and yield no experimental confidence intervals.
+
+\subsection{Controlled recovery and misspecification}
+A separate resistor-network forward generator walks the physical sections and contacts sequentially. The ground truth uses \(q=18\)~W, conductivities \((180,113,150)\)~\unitsk\ and resistances \((0.58,0.64)\)~\unitR. With exact synthetic \(q\), the inverse design recovers all five properties to floating-point tolerance. With unknown \(q\), the entire orbit remains admissible. Under imposed noise, OLS draws with nonpositive bulk drops or negative jumps are counted and excluded from physical back-transforms. The resulting quantiles condition on admissibility. At 0.5~K SD the original placement gives 5th--95th percentile relative errors of about \(-15\%\) to \(+22\%\) for insert conductivity. Clustering within each section reduces its effective lever arm and produces larger tails plus 151 inadmissible draws out of 3,000 at the same SD. The reciprocal of an estimated drop amplifies errors as that drop approaches zero, so a finite-sample RMSE in this regime is sensitive to rare draws.
+
+\begin{figure}[!ht]
+\centering\includegraphics[width=\linewidth]{05_synthetic.pdf}
+\caption{Synthetic stress tests. Left: medians and 5th--95th percentiles over admissible recoveries with known heat rate. Right: the analytical loss profile and its lossless endpoint chord.}
+\label{fig:synthetic}
+\end{figure}
+
+In a separate homogeneous lossy case with \(k=113\)~\unitsk, \(g=1.2\)~\unitsk\ and known endpoint and ambient temperatures, the true \(\beta\) is \LossBeta. The numerical inverse fits the seven interior values from the analytical solution with a 256-interval forward discretisation. Three positive starts converge to the same \(\beta\) to four decimal places. Grid doubling yields an observed final order of \LossOrder\ in maximum temperature error. Using the hot-side heat rate in the lossless endpoint formula inflates conductivity by \LossBias\% in this scenario, because the hot-side rate exceeds the spatial average. No comparable bias size is inferred for the laboratory runs.
+
+\clearpage
+\section{Proposed experimental design}
+\label{sec:design}
+For the synthetic nominal parameter point of Section~\ref{sec:synthetic}, form the whitened Jacobian \(J_w=\Sigma_e^{-1/2}\mathcal J\) with illustrative independent temperature SD 0.5~K and heat-rate SD 0.5~W. Here \(\Sigma_e\) is the assumed observation covariance. The information matrix is \(J_w^\top J_w\) \cite{pukelsheim}. Hold \(\log q\) fixed and remove its column to work on a six-dimensional section of the scale orbit. Exhaustively search 171 pairs from 19 candidate positions under local D-optimality, maximising \(\log\det(J_{w,\mathrm{red}}^\top J_{w,\mathrm{red}})\) for the augmented reduced design. Relative changes in this score use a fixed parametrisation. The search returns \TiedPairs\ tied grid pairs. The first in ascending coordinate order is \DesignA\ and \DesignB~mm, with a gain of \DesignGain\ log units and rank still six. Its location uses a 25~mm first interface in the synthetic geometry. Its precision is conditional on the nominal point, feasible probe placement and the chosen noise scale.
+
+A repeated profile at the same heat rate adds rows but leaves the null direction. Two additional profiles at specified relative heat rates 0.75 and 1.25 of the reference heat rate also preserve scale ambiguity. Each extra run has a free intercept eliminated by orthogonal projection in the whitened space. Absolute knowledge of those rates would change the experiment. A measured heat rate contributes a Jacobian row with nonzero projection onto the null direction. The full rank then becomes seven. Changing the heat-rate SD from 0.5 to 2~W changes the first-order insert log-conductivity SD from \FlowSd\% to \NoisyFlowSd\%. Percentages here are 100 times the dimensionless SD, a local approximation to fractional error. The simulated first-order covariance agrees with the linearised calculation. At this synthetic noise level the temperature--conductivity problem still has substantial practical uncertainty.
+
+\begin{figure}[!ht]
+\centering\includegraphics[width=\linewidth]{06_design.pdf}
+\caption{Synthetic design study. The temperature-only seventh singular value is below the plotting floor. The design comparison uses a fixed coordinate scaling and reports local linearised precision.}
+\label{fig:design}
+\end{figure}
+
+A physical follow-up would measure absolute heat rate, record temperatures through steady state and survey the interfaces. A guarded lossless apparatus requires one axial heat-rate measurement to fix the M2 scale. With losses, measure on both sides. Coolant calorimetry uses mass flow and inlet/outlet temperatures. Assess parasitic paths before interpreting removal as axial heat rate at a designated section. Probe pairs near mapped boundaries and matched repeats would improve spatial resolution and quantify repeatability.
+
+\input{decision_study.tex}
+
+\section{Transfer to quantitative decision-making}
+A temperature profile illustrates a general inference question. Observations can estimate predictive combinations accurately while leaving a parameter that matters to a downstream decision weakly identified. In a hypothetical signal-extraction problem, more observations from the same feed may refine a signal estimate. A differently structured feed can matter when a decision depends on an uncertainty the first feed cannot resolve. Its value depends on the posterior probability of changing the action, the relative cost of mistakes and the cost of the new observation. Sequential evaluation requires an explicit information set, matched comparison worlds and recognition that a policy optimised under one model can perform poorly under another. The quantitative results in this paper concern a synthetic thermal decision experiment.
+
+\section{Conclusions and limitations}
+For the observed rods, finite-span cooling gradients and localised drops are the defensible findings. At fixed geometry the lossless model identifies \(q/k_j\) and \(qR_i\). Apparent conductivities from the lab protocol assume \(q=P\). An absolute heat-rate measurement restores full rank under the lossless model. Geometry, lateral loss, calibration and steady-state uncertainty still govern physical interpretation.
+
+The mathematical study shows why reducing uncertainty, optimising a decision and buying information are distinct. Its largest adaptive gain arises because a cheap reading can identify the circumstances in which an expensive one changes the action. That gain depends on the synthetic decision threshold, probability model, measurement budget and channel menu. The Gaussian benchmark uses one log drop and an assumed independent proxy error. The finite benchmark uses two levels per factor, one bit per channel, and conditional independence. The matched continuous-spatial analysis retains a cheap-first policy but narrows the gain against a richer fixed benchmark, and the one-bit zero-value finding does not extend to an analogue reading. Shared calibration errors, continuous readings on other channels and broader discrepancy classes require fresh evaluation. The numerical interval quantifies simulation error conditional on the specified design.
+\clearpage
+\appendix
+\section{Rank, profiling and numerical verification}
+\label{app:derivations}
+\textbf{Full rank in temperature coordinates.}
+Suppose two vectors \(\eta\) produce equal values at the nine sensors. Their difference induces an affine temperature on each section. With three distinct positions per section, equality of at least two implies the section line is identically zero. The first line fixes the intercept, the three line slopes fix the three \(D_j\), and the jump across each joining pair fixes \(J_i\). Thus \(X\) has rank six. M0 and M1 are submodels with ranks two and four. Under M2 and fixed joins, the unbounded OLS problem is equivalent to three independent section regressions with slopes
+\[
+ \hat m_j=\frac{\sum_{r\in j}(x_r-\bar x_j)(T_r-\bar T_j)}
+                   {\sum_{r\in j}(x_r-\bar x_j)^2},\qquad
+ \hat b_j=\bar T_j-\hat m_j\bar x_j .
+\]
+The equivalent coefficients are \(\hat D_j=-\ell_j\hat m_j\) and
+\(\hat J_i=(\hat b_i-\hat b_{i+1})+c_i(\hat m_i-\hat m_{i+1})\).
+This proves why join positions inside a gap can change the fit's jump without changing its sampled predictions. For unknown geometry with known nominal cross-section and fixed sensor-to-section assignments the observable line slopes and intercepts survive. Assigning exact jumps then requires geometry.
+
+\textbf{Conditional profile and constrained optimum.}
+For M0 set \(u=q/(Ak)\). Minimising in \(T_0\) gives \(\widehat T_0=\bar y+u\bar x\), and expanding the residual norm about its optimum \(\widehat u\) yields
+\[
+ \sse(q,k)-\sse_{\min}=\|x-\bar x\mathbf1\|_2^2
+                         \big(q/(Ak)-\widehat u\big)^2.
+\]
+The M2 profile remains flat for every positive fixed \(q\) because each such value reaches the same reduced fit by Equation~\eqref{eq:scale}. No statistical likelihood level is needed to show the ridge \cite{raue,hansen}. In constrained fits the normal gradient \(2X^\top(X\eta-y)\) is zero in unconstrained and positive-drop coordinates and nonnegative at active lower bounds. The automated checks compare to a second NNLS implementation after removing the free intercept by centring.
+
+\textbf{Error and information checks.}
+The reported singular energies are independently checked by diagonalising the smaller Gram matrix \(ZZ^\top\). The finite-difference loss solver is checked against Equation~\eqref{eq:loss}, including its zero-loss limit. Integrating Equation~\eqref{eq:balance} gives \(q(0)-q(L)=\int_0^L g(T-T_a)\,\mathrm dx\), verified against the analytical fluxes. D-optimal scores are obtained by summing twice the logarithms of reduced singular values. Full-rank local covariance is computed from the pseudoinverse of the whitened Jacobian and checked by Monte Carlo perturbation in the linearised system. Scaled, double-precision tolerances are tested against independent calculations and used for numerical agreement.
+
+\section{Computational reproducibility}
+After installing the locked Python environment, run \texttt{make all} from the repository root. This regenerates outputs, runs the test suite and the independent numerical audit, and builds the PDF using Tectonic. The generated inputs include \texttt{computed.tex}, \texttt{decision\_computed.tex} and \texttt{quantisation\_computed.tex}. A separate Gaussian density quadrature checks the matched two-channel computations. The scalar audit uses exact rational operations on the decimal readings and a separate Gram-matrix eigensolve. The original source documents are cited and retained separately from the public repository.
+
+\clearpage
+\begin{thebibliography}{13}
+\small\raggedright
+\bibitem{lab} Z. Younes. \emph{Measurement of the Thermal Conductivity of Materials by Linear Conduction}. MEM222 laboratory report, Cyprus University of Technology, 2026. Table~2 and Appendix~C. Course source held privately.
+\bibitem{workbook} Z. Younes. \emph{MEM222 Excel Charts Verified}. Companion workbook, 2026. Course source held privately.
+\bibitem{handout} Cyprus University of Technology, Department of Mechanical Engineering and Materials Science and Engineering. \emph{Measurement of the Thermal Conductivity of Materials by Linear Conduction}. MEM~222 Engineering Measurements I, laboratory handout, edition 071017. Course source held privately.
+\bibitem{gunt} G.U.N.T. Gerätebau GmbH. \emph{WL 372 Radial and Linear Heat Conduction}. \href{https://gunt.de/en/products/thermal-engineering/fundamentals-of-thermodynamics/radial-and-linear-heat-conduction/060.37200/wl372/glct-1\%3Apa-148\%3Aca-89\%3Apr-1507}{Manufacturer product record}.
+\bibitem{golub} G. H. Golub and C. F. Van Loan. \emph{Matrix Computations}, 4th ed. Johns Hopkins University Press, 2013. \href{https://www.press.jhu.edu/books/title/10678/matrix-computations}{Publisher record}.
+\bibitem{hansen} P. C. Hansen. \emph{Discrete Inverse Problems: Insight and Algorithms}. SIAM, 2010. \href{https://doi.org/10.1137/1.9780898718836}{doi:10.1137/1.9780898718836}.
+\bibitem{raue} A. Raue et al. Structural and practical identifiability analysis of partially observed dynamical models by exploiting the profile likelihood. \emph{Bioinformatics} 25(15), 1923--1929, 2009. \href{https://doi.org/10.1093/bioinformatics/btp358}{doi:10.1093/bioinformatics/btp358}.
+\bibitem{pukelsheim} F. Pukelsheim. \emph{Optimal Design of Experiments}. SIAM, 2006. \href{https://doi.org/10.1137/1.9780898719109}{doi:10.1137/1.9780898719109}.
+\bibitem{stuart} A. M. Stuart. Inverse problems: A Bayesian perspective. \emph{Acta Numerica} 19, 451--559, 2010. \href{https://doi.org/10.1017/S0962492910000061}{doi:10.1017/S0962492910000061}.
+\bibitem{berger} J. O. Berger. \emph{Statistical Decision Theory and Bayesian Analysis}, 2nd ed. Springer, 1985. \href{https://doi.org/10.1007/978-1-4757-4286-2}{doi:10.1007/978-1-4757-4286-2}.
+\bibitem{chaloner} K. Chaloner and I. Verdinelli. Bayesian experimental design: A review. \emph{Statistical Science} 10(3), 273--304, 1995. \href{https://doi.org/10.1214/ss/1177009939}{doi:10.1214/ss/1177009939}.
+\bibitem{blackwell} D. Blackwell. Equivalent comparisons of experiments. \emph{Annals of Mathematical Statistics} 24(2), 265--272, 1953. \href{https://doi.org/10.1214/aoms/1177729032}{doi:10.1214/aoms/1177729032}.
+\bibitem{bellman} R. E. Bellman. \emph{Dynamic Programming}. Princeton University Press, 1957. \href{https://press.princeton.edu/books/paperback/9780691146683/dynamic-programming}{Publisher record for the reissue}.
+\end{thebibliography}
+\end{document}
